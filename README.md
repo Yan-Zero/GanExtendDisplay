@@ -24,7 +24,7 @@ An **Elin** (BepInEx / Harmony) QoL mod that displays detailed hover information
 
 - **Zero Destructive `Prefix { return false; }`**: All vanilla-replacing decompiled copies were eliminated and replaced with `Postfix`, non-skipping `Prefix` (`Element.AddEncNote` `funcText` wrapper), and surgical IL `Transpiler` hooks (`DNA.WriteNote`, `Chara.GetHoverText2`) — keeping full compatibility with new Elin updates and other mods.
 - **Dynamic Harmony Patch / Unpatch**: Each module manages its own `Harmony` instance via `Core.HookManager`. Disabling a module in config or toggling the mod off (`LeftAlt + End`) immediately calls `UnpatchSelf()`, and re-enabling patches live without restarting.
-- **Table-Driven Config & Formatting**: Declarative schemas (`Config.Settings`) using native BepInEx enum binding (`Keep` / `Hide` / `Disable`), keeping backwards compatibility with existing `ExtendDisplay.cfg` keys while fixing several mismatched config checks from the original code.
+- **Table-Driven Config & Native i18n UI**: Declarative schemas (`Config.Settings`) using native BepInEx enum binding (`Keep` / `Hide` / `Disable`), keeping backwards compatibility with existing `ExtendDisplay.cfg` keys, paired with Elin's native `IModConfig` settings UI localized in **English / Simplified Chinese / Japanese** (`Localization.Strings`).
 - **Clean Modern Build**: SDK-style `.NET Framework 4.7.2` `.csproj` (C# preview / C# 14+ with zero-dependency compile-time polyfills) + `xmake.lua` build & one-command deploy.
 
 ---
@@ -46,11 +46,12 @@ Config file is generated at `Elin/BepInEx/config/ExtendDisplay.cfg` and supports
 
 ```text
 src/
-├── Core/        # Plugin entry, DisplayState, dynamic HookManager, net472 Polyfills
-├── Config/      # Table-driven Settings, ModuleEntry, CharaLineEntry, Identifiers
-├── Styling/     # Rarity & resistance Palette + wrapping helpers
-├── Formatting/  # CharaTooltip, ThingTooltip, HarvestTooltip, EnchantNote
-└── Hooks/       # CharaHover, Notifications, ThingHover, Interactions, Enchantments
+├── Core/          # Plugin entry (IModConfig), DisplayState, dynamic HookManager, net472 Polyfills
+├── Config/        # Table-driven Settings, SettingsView, ModuleEntry, CharaLineEntry, Identifiers
+├── Localization/  # EN / ZH-CN / JA localized strings resolved via Lang.langCode
+├── Styling/       # Rarity & resistance Palette + wrapping helpers
+├── Formatting/    # CharaTooltip, ThingTooltip, HarvestTooltip, EnchantNote
+└── Hooks/         # CharaHover, Notifications, ThingHover, Interactions, Enchantments
 ```
 
 ---

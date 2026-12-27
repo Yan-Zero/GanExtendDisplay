@@ -6,13 +6,15 @@ using UnityEngine;
 namespace GanExtendDisplay.Core;
 
 [BepInPlugin(PluginGuid, PluginName, PluginVersion)]
-public sealed class Plugin : BaseUnityPlugin
+public sealed class Plugin : BaseUnityPlugin, IModConfig
 {
     public const string PluginGuid = "ExtendDisplay";
     public const string PluginName = "ExtendDisplay";
     public const string PluginVersion = "1.0.0";
 
     internal static ManualLogSource? Log { get; private set; }
+
+    public void OnBuildConfig(UINote note) => SettingsView.Build(note);
 
     private void Awake()
     {
