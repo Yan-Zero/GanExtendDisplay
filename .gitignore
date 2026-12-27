@@ -1,0 +1,33 @@
+# Build outputs
+build/
+bin/
+obj/
+_bin/
+out/
+*.dll
+*.pdb
+*.exe
+*.mdb
+
+# Xmake
+.xmake/
+
+# Visual Studio / Rider / VS Code
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.sln.iml
+*.csproj.user
+Directory.Build.props.user
+
+# Caches & logs
+*.cache
+*.log
+*.tmp
+*.bak
+Thumbs.db
+.DS_Store

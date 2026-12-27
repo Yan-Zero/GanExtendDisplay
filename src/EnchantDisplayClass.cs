@@ -17,13 +17,13 @@ using static LayerFaith;
 namespace GanExtendDisplay
 {
 	internal class EnchantDisplayClass {
-		public static void DNA_WriteNote_Prefix(DNA __instance, UINote n) {
+		public static void DNA_WriteNote_Prefix(DNA __instance, UINote n, Chara tg = null) {
                 if (__instance.slot >= 1)
                 {
                     n.AddText("isGeneReqSlots".lang(__instance.slot.ToString() ?? ""), FontColor.Warning);
                 }
 
-                if (!__instance.CanRemove())
+                if (!__instance.CanRemove(tg))
                 {
                     n.AddText("isPermaGene".lang(), FontColor.Warning);
                 }

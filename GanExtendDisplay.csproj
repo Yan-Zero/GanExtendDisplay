@@ -1,0 +1,96 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <OutputType>Library</OutputType>
+    <AssemblyName>GanExtendDisplay</AssemblyName>
+    <RootNamespace>GanExtendDisplay</RootNamespace>
+    <AssemblyTitle>GanExtendDisplay</AssemblyTitle>
+    <Product>GanExtendDisplay</Product>
+    <Version>1.0.0.0</Version>
+    <Deterministic>true</Deterministic>
+
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <BaseIntermediateOutputPath Condition="'$(BaseIntermediateOutputPath)' == ''">build\obj\</BaseIntermediateOutputPath>
+    <OutputPath Condition="'$(OutputPath)' == ''">build\$(Configuration)\GanExtendDisplay\</OutputPath>
+    <DebugType Condition="'$(Configuration)' == 'Debug'">portable</DebugType>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+  </PropertyGroup>
+
+  <!-- Optional per-machine override (gitignored) -->
+  <Import Project="Directory.Build.props.user" Condition="Exists('Directory.Build.props.user')" />
+
+  <!-- Resolve Elin installation directory -->
+  <PropertyGroup>
+    <ElinDir Condition="'$(ElinDir)' == '' and '$(ELIN_DIR)' != ''">$(ELIN_DIR)</ElinDir>
+    <ElinDir Condition="'$(ElinDir)' == '' and Exists('F:\Program Files (x86)\Steam\steamapps\common\Elin\Elin_Data\Managed\Elin.dll')">F:\Program Files (x86)\Steam\steamapps\common\Elin</ElinDir>
+    <ElinDir Condition="'$(ElinDir)' == '' and Exists('C:\Program Files (x86)\Steam\steamapps\common\Elin\Elin_Data\Managed\Elin.dll')">C:\Program Files (x86)\Steam\steamapps\common\Elin</ElinDir>
+    <ElinDir Condition="'$(ElinDir)' == '' and Exists('D:\SteamLibrary\steamapps\common\Elin\Elin_Data\Managed\Elin.dll')">D:\SteamLibrary\steamapps\common\Elin</ElinDir>
+    <ElinDir Condition="'$(ElinDir)' == '' and Exists('E:\SteamLibrary\steamapps\common\Elin\Elin_Data\Managed\Elin.dll')">E:\SteamLibrary\steamapps\common\Elin</ElinDir>
+    <ElinDir Condition="'$(ElinDir)' == '' and Exists('G:\SteamLibrary\steamapps\common\Elin\Elin_Data\Managed\Elin.dll')">G:\SteamLibrary\steamapps\common\Elin</ElinDir>
+
+    <BepInExCoreDir>$(ElinDir)\BepInEx\core</BepInExCoreDir>
+    <ElinManagedDir>$(ElinDir)\Elin_Data\Managed</ElinManagedDir>
+  </PropertyGroup>
+
+  <Target Name="ValidateElinDir" BeforeTargets="BeforeBuild">
+    <Error Condition="'$(ElinDir)' == '' or !Exists('$(ElinManagedDir)\Elin.dll')"
+           Text="Elin installation directory not found. Pass -p:ElinDir=&quot;...&quot; or set the ELIN_DIR environment variable." />
+  </Target>
+
+  <ItemGroup>
+    <Compile Include="src\**\*.cs" />
+    <None Include="package.xml" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="0Harmony">
+      <HintPath>$(BepInExCoreDir)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BepInEx.Core">
+      <HintPath>$(BepInExCoreDir)\BepInEx.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BepInEx.Unity">
+      <HintPath>$(BepInExCoreDir)\BepInEx.Unity.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Elin">
+      <HintPath>$(ElinManagedDir)\Elin.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Plugins">
+      <HintPath>$(ElinManagedDir)\Plugins.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Plugins.BaseCore">
+      <HintPath>$(ElinManagedDir)\Plugins.BaseCore.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Plugins.UI">
+      <HintPath>$(ElinManagedDir)\Plugins.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(ElinManagedDir)\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(ElinManagedDir)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>$(ElinManagedDir)\UnityEngine.InputLegacyModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(ElinManagedDir)\UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>
