@@ -1,4 +1,4 @@
-// Minimal compile-time polyfills enabling C# 9–14 syntax (record, init, required, ^index, range) on net472
+// Minimal compile-time polyfills enabling C# 9–14 syntax (record, init, required) on net472
 // without pulling in any external runtime assemblies.
 
 using System.ComponentModel;
