@@ -1,0 +1,11 @@
+GanExtendDisplay (Refactored Edition)
+Copyright 2026 Yan-Zero
+
+This project is a ground-up architectural rewrite inspired by and based on the
+original GanExtendDisplay mod for Elin created by Gan@伪物:
+  https://github.com/qaz13e/GanExtendDisplay
+
+Original concept, feature design, and configuration schema keys are credited
+to Gan@伪物. The refactored implementation, build tooling, dynamic Harmony hook
+management, and non-destructive patches are licensed under the Apache License,
+Version 2.0.
